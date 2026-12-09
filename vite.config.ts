@@ -12,6 +12,8 @@ export default defineConfig({
         /^@aws\//,
         /^@ai-sdk\//,
         /^@opencode\//,
+        /^@smithy\//,
+        /^https-proxy-agent$/,
         /^bun:/,
         /^node:/,
         /^fs$/,

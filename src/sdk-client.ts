@@ -1,4 +1,5 @@
 import { CodeWhispererStreamingClient } from "@aws/codewhisperer-streaming-client";
+import { proxyRequestHandler } from "./proxy.js";
 import { kiroUserAgentParts } from "./user-agent.js";
 import type { KiroAuthDetails } from "./types.js";
 
@@ -19,6 +20,7 @@ export function createSdkClient(
   const client = new CodeWhispererStreamingClient({
     region,
     endpoint: `https://q.${region}.amazonaws.com`,
+    requestHandler: proxyRequestHandler(`q.${region}.amazonaws.com`),
     token: () => Promise.resolve({ token }),
     maxAttempts: 1,
     customUserAgent: kiroUserAgentParts().map((part) => [part]),
