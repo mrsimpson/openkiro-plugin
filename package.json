@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "2.0.41",
-    "@aws/codewhisperer-streaming-client": "^1.0.0"
+    "@aws/codewhisperer-streaming-client": "^1.0.0",
+    "https-proxy-agent": "7.0.6"
   },
   "devDependencies": {
     "@opencode/plugin": "2.2.7",
